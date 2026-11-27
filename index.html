@@ -1,48 +1,145 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Palco de Cristal: Epiclese</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-escuro">
+  <div id="aplicativo" class="palco-container">
+    <!-- Cortinas decorativas laterais do teatro de ópera -->
+    <div class="cortina cortina-esquerda" aria-hidden="true"></div>
+    <div class="cortina cortina-direita" aria-hidden="true"></div>
+
+    <!-- Cabeçalho com placar, energia, ato e controles -->
+    <header class="cabecalho">
+      <div class="info-esquerda">
+        <span id="indicador-ato" class="emblema-ato">Ato 1/6: Abertura Suave</span>
+        <div class="barra-energia-fundo" role="progressbar" aria-label="Energia do Palco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div id="barra-energia-preenchimento" class="barra-energia-preenchimento"></div>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="info-direita">
+        <div class="caixa-pontos">
+          <span class="rotulo-pequeno">PONTOS</span>
+          <strong id="valor-pontos">0</strong>
+        </div>
+        <button id="botao-tema" class="botao-icone" type="button" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <!-- Área principal do jogo -->
+    <main class="area-jogo">
+      <!-- Tela Inicial -->
+      <section id="tela-inicial" class="painel-sobreposto ativo">
+        <div class="moldura-dourada">
+          <p class="subtitulo-opera">GRANDE TEATRO MUSICAL</p>
+          <h1 class="titulo-jogo">Palco de Cristal: Epiclese</h1>
+          <p class="descricao-curta">
+            Toque nas pistas ou use as teclas <strong>D, F, J, K</strong> no momento em que as notas brilhantes cruzarem a linha dourada.
+          </p>
+          <ul class="regras-rapidas">
+            <li>🎵 <strong>6 Atos:</strong> a música começa calma e acelera com acordes duplos no clímax.</li>
+            <li>✨ <strong>Precisão:</strong> acerte no tempo certo para manter a energia cheia.</li>
+            <li>🔊 <strong>Som ativo:</strong> aumente o volume para ouvir a melodia de piano!</li>
+          </ul>
+          <button id="botao-iniciar" class="botao-principal" type="button">
+            Iniciar Apresentação
+          </button>
+        </div>
+      </section>
+
+      <!-- Pista Rítmica (4 colunas estilo Project Sekai) -->
+      <section id="arena-ritmo" class="arena-ritmo" aria-label="Pista musical">
+        <div class="holofote" aria-hidden="true"></div>
+
+        <!-- Feedback educativo/rítmico curto -->
+        <div id="feedback-ritmo" class="feedback-ritmo" aria-live="polite">
+          Prepare-se para o primeiro acorde!
+        </div>
+
+        <!-- Contador de combo -->
+        <div id="caixa-combo" class="caixa-combo escondido">
+          <span id="numero-combo">0</span>
+          <small>COMBO</small>
+        </div>
+
+        <!-- As 4 pistas onde as notas caem -->
+        <div id="pistas-container" class="pistas-container">
+          <div class="pista" data-pista="0">
+            <div class="efeito-brilho"></div>
+          </div>
+          <div class="pista" data-pista="1">
+            <div class="efeito-brilho"></div>
+          </div>
+          <div class="pista" data-pista="2">
+            <div class="efeito-brilho"></div>
+          </div>
+          <div class="pista" data-pista="3">
+            <div class="efeito-brilho"></div>
+          </div>
+
+          <!-- Linha de julgamento dourada -->
+          <div class="linha-julgamento"></div>
+        </div>
+
+        <!-- Botões de toque / teclas na base (altura >= 44px) -->
+        <div class="controles-pistas">
+          <button class="botao-pista" data-pista="0" type="button" aria-label="Pista 1 - Tecla D">
+            <span class="letra-tecla">D</span>
+            <span class="nota-simbolo">♩</span>
+          </button>
+          <button class="botao-pista" data-pista="1" type="button" aria-label="Pista 2 - Tecla F">
+            <span class="letra-tecla">F</span>
+            <span class="nota-simbolo">♪</span>
+          </button>
+          <button class="botao-pista" data-pista="2" type="button" aria-label="Pista 3 - Tecla J">
+            <span class="letra-tecla">J</span>
+            <span class="nota-simbolo">♫</span>
+          </button>
+          <button class="botao-pista" data-pista="3" type="button" aria-label="Pista 4 - Tecla K">
+            <span class="letra-tecla">K</span>
+            <span class="nota-simbolo">♬</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tela Final (Vitória ou Fim de Energia) -->
+      <section id="tela-final" class="painel-sobreposto">
+        <div class="moldura-dourada">
+          <p id="status-final-subtitulo" class="subtitulo-opera">FIM DA APRESENTAÇÃO</p>
+          <h2 id="titulo-final" class="titulo-jogo">Espetáculo Concluído!</h2>
+          <p id="mensagem-final" class="descricao-curta">
+            Você acompanhou o ritmo da valsa até o último acorde!
+          </p>
+
+          <div class="resumo-placar">
+            <div class="item-placar">
+              <span>Pontuação</span>
+              <strong id="final-pontos">0</strong>
+            </div>
+            <div class="item-placar">
+              <span>Combo Máximo</span>
+              <strong id="final-combo">0</strong>
+            </div>
+            <div class="item-placar">
+              <span>Perfeitos / Bons</span>
+              <strong id="final-acertos">0 / 0</strong>
+            </div>
+          </div>
+
+          <button id="botao-reiniciar" class="botao-principal" type="button">
+            Tocar Novamente
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
 </html>

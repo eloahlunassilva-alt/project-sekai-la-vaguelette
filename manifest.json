@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "palco-de-cristal-epiclese",
+  "title": "Palco de Cristal: Epiclese",
+  "author": "Eloah",
+  "authorClass": "11",
+  "discipline": "Artes",
+  "grades": ["6", "7", "8", "9"],
+  "tags": ["ritmo", "música", "teatro", "coordenação motora", "piano"],
+  "description": "Jogo rítmico inspirado em um grande teatro de ópera. Toque nas pistas no tempo certo da valsa de piano ao longo de 6 atos que aceleram com acordes duplos.",
+  "instructions": "Toque nos 4 botões na base da tela ou pressione as teclas D, F, J e K exatamente quando as notas luminosas cruzarem a linha dourada.",
+  "duration": "2-3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }

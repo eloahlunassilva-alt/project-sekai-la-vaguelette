@@ -1,259 +1,506 @@
+/* Variáveis de cores - Tema Escuro (Teatro à Noite) */
 :root {
-  --bg: #f1f5f9;
-  --panel: #ffffff;
-  --panel-2: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --brand: #2563eb;
-  --brand-ink: #ffffff;
-  --accent: #f59e0b;
-  --correct: #16a34a;
-  --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+  --cor-fundo: #120c18;
+  --cor-palco: #1d1528;
+  --cor-cortina: #6b1124;
+  --cor-cortina-borda: #460916;
+  --cor-ouro: #f3c65f;
+  --cor-ouro-escuro: #b88928;
+  --cor-cristal: #5ce1e6;
+  --cor-nota-dupla: #ff7eb6;
+  --cor-texto: #f8f5fc;
+  --cor-texto-suave: #cbbdd9;
+  --cor-painel: rgba(24, 16, 34, 0.94);
+  --cor-pista-borda: rgba(243, 198, 95, 0.25);
+  --cor-sucesso: #4ade80;
+  --cor-aviso: #facc15;
+  --cor-erro: #f87171;
 }
 
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --panel: #111827;
-  --panel-2: #0f172a;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --line: #1f2937;
-  --brand: #3b82f6;
-  --brand-ink: #ffffff;
-  --accent: #fbbf24;
-  --correct: #22c55e;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+/* Tema Claro (Ensaio Matinal Iluminado) */
+body.tema-claro {
+  --cor-fundo: #f4efe6;
+  --cor-palco: #fffdf9;
+  --cor-cortina: #9e223b;
+  --cor-cortina-borda: #751428;
+  --cor-ouro: #b87d14;
+  --cor-ouro-escuro: #8c5c08;
+  --cor-cristal: #0284c7;
+  --cor-nota-dupla: #db2777;
+  --cor-texto: #23192d;
+  --cor-texto-suave: #594a68;
+  --cor-painel: rgba(255, 252, 245, 0.95);
+  --cor-pista-borda: rgba(184, 125, 20, 0.3);
+  --cor-sucesso: #16a34a;
+  --cor-aviso: #ca8a04;
+  --cor-erro: #dc2626;
 }
 
 * {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.app {
-  width: min(760px, 100%);
-  margin: 0 auto;
-  padding: clamp(14px, 3vw, 26px);
-}
-
-.top {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
-h1 {
-  margin: 4px 0 0;
-  font-size: clamp(22px, 4.6vw, 30px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.subtitle {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.btn {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 13px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.btn:hover {
-  border-color: var(--brand);
-}
-
-.btn-primary {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-ink);
-}
-
-.btn.full {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.hud {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.pill {
-  display: inline-flex;
-  gap: 4px;
+  justify-content: center;
   align-items: center;
-  border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  font-size: 12px;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.palco-container {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 100vh;
+  max-height: 760px;
+  background: radial-gradient(circle at top, var(--cor-palco), var(--cor-fundo));
+  border-left: 3px solid var(--cor-ouro-escuro);
+  border-right: 3px solid var(--cor-ouro-escuro);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Cortinas laterais de teatro */
+.cortina {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cor-cortina),
+    var(--cor-cortina) 8px,
+    var(--cor-cortina-borda) 13px
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cortina-esquerda {
+  left: 0;
+  border-right: 2px solid var(--cor-ouro);
+}
+
+.cortina-direita {
+  right: 0;
+  border-left: 2px solid var(--cor-ouro);
+}
+
+/* Cabeçalho superior */
+.cabecalho {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 36px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid var(--cor-ouro-escuro);
+}
+
+.info-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.emblema-ato {
+  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--cor-ouro);
+  letter-spacing: 0.5px;
+}
+
+.barra-energia-fundo {
+  width: 100%;
+  max-width: 220px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--cor-ouro);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-energia-preenchimento {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cor-cristal), var(--cor-sucesso));
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.info-direita {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.caixa-pontos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rotulo-pequeno {
+  font-size: 0.7rem;
+  color: var(--cor-texto-suave);
+  letter-spacing: 1px;
+}
+
+#valor-pontos {
+  font-size: 1.25rem;
+  color: var(--cor-ouro);
   font-variant-numeric: tabular-nums;
 }
 
-.pill strong {
-  color: var(--ink);
-}
-
-.board {
-  position: relative;
-  height: min(58vh, 420px);
-  min-height: 300px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-}
-
-.start-hint {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.target {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0 18%, var(--accent) 19% 40%, #ffffff 41% 52%, var(--brand) 53% 100%);
-  box-shadow: 0 6px 16px rgb(37 99 235 / 0.35);
+/* Botões com área mínima de 44x44 pixels */
+.botao-icone {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 2px solid var(--cor-ouro);
+  background: var(--cor-palco);
+  color: var(--cor-texto);
+  font-size: 1.2rem;
   cursor: pointer;
-  animation: pop 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.target:active {
-  transform: scale(0.94);
+.botao-icone:hover,
+.botao-icone:focus-visible {
+  outline: 2px solid var(--cor-cristal);
 }
 
-@keyframes pop {
-  from {
-    transform: scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+/* Área principal do jogo */
+.area-jogo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
 }
 
-.bottom {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12px;
+.arena-ritmo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 14px;
+}
+
+.holofote {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 100%;
+  background: radial-gradient(ellipse at top, rgba(92, 225, 230, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.feedback-ritmo {
   text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  min-height: 28px;
+  padding: 6px 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--cor-texto);
+  z-index: 4;
 }
 
-code {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
+.feedback-ritmo.perfeito {
+  color: var(--cor-cristal);
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
+.feedback-ritmo.bom {
+  color: var(--cor-sucesso);
+}
+
+.feedback-ritmo.erro {
+  color: var(--cor-erro);
+}
+
+.caixa-combo {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  text-align: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.caixa-combo.escondido {
+  opacity: 0;
+}
+
+#numero-combo {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--cor-ouro);
+  line-height: 1;
+}
+
+.caixa-combo small {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--cor-texto-suave);
+}
+
+/* Pistas onde as notas caem */
+.pistas-container {
+  position: relative;
+  flex: 1;
   display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgb(2 6 23 / 0.55);
-  backdrop-filter: blur(6px);
+  grid-template-columns: repeat(4, 1fr);
+  margin: 8px 0;
+  border-left: 2px solid var(--cor-ouro-escuro);
+  border-right: 2px solid var(--cor-ouro-escuro);
+  background: rgba(0, 0, 0, 0.18);
+  overflow: hidden;
 }
 
-.overlay[hidden] {
+.pista {
+  position: relative;
+  border-right: 1px solid var(--cor-pista-borda);
+  height: 100%;
+}
+
+.pista:last-of-type {
+  border-right: none;
+}
+
+.efeito-brilho {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(92, 225, 230, 0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.pista.ativa .efeito-brilho {
+  opacity: 1;
+}
+
+/* Linha de julgamento onde a nota deve ser tocada */
+.linha-julgamento {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--cor-ouro);
+  box-shadow: 0 0 12px var(--cor-ouro);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Nota musical que cai */
+.nota-musical {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff, var(--cor-cristal));
+  border: 2px solid var(--cor-ouro);
+  box-shadow: 0 0 10px var(--cor-cristal);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Nota de acorde duplo (partes rápidas) */
+.nota-musical.acorde-duplo {
+  background: linear-gradient(180deg, #ffffff, var(--cor-nota-dupla));
+  box-shadow: 0 0 12px var(--cor-nota-dupla);
+}
+
+/* Botões inferiores das 4 pistas (altura >= 44px) */
+.controles-pistas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  z-index: 6;
+}
+
+.botao-pista {
+  min-height: 64px;
+  border-radius: 12px;
+  border: 2px solid var(--cor-ouro);
+  background: linear-gradient(180deg, var(--cor-palco), rgba(0, 0, 0, 0.4));
+  color: var(--cor-texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.botao-pista:active,
+.botao-pista.pressionado {
+  background: var(--cor-ouro);
+  color: #120c18;
+  transform: scale(0.97);
+}
+
+.letra-tecla {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.nota-simbolo {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Telas sobrepostas (Início e Fim) */
+.painel-sobreposto {
+  position: absolute;
+  inset: 0;
+  background: var(--cor-painel);
+  z-index: 20;
   display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 38px;
 }
 
-.modal {
-  width: min(360px, 100%);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px;
+.painel-sobreposto.ativo {
+  display: flex;
+}
+
+.moldura-dourada {
+  width: 100%;
+  max-width: 460px;
+  border: 2px solid var(--cor-ouro);
+  border-radius: 16px;
+  padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  background: var(--cor-palco);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
-.modal-icon {
-  font-size: 40px;
+.subtitulo-opera {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cor-ouro);
+  margin-bottom: 6px;
 }
 
-.modal h2 {
-  margin: 8px 0 0;
-  font-size: 22px;
+.titulo-jogo {
+  font-size: 1.65rem;
+  margin-bottom: 12px;
+  color: var(--cor-texto);
 }
 
-.modal p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
+.descricao-curta {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--cor-texto-suave);
+  margin-bottom: 16px;
 }
 
-@media (min-width: 700px) {
-  html.is-fullscreen .app,
-  html.is-standalone .app {
-    width: min(1000px, 100%);
-  }
-
-  html.is-fullscreen .board,
-  html.is-standalone .board {
-    height: min(68vh, 560px);
-  }
+.regras-rapidas {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  border-radius: 10px;
 }
 
+.resumo-placar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.item-placar {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--cor-pista-borda);
+  border-radius: 10px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-placar span {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.item-placar strong {
+  font-size: 1.1rem;
+  color: var(--cor-ouro);
+}
+
+.botao-principal {
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid #fff3c4;
+  background: linear-gradient(180deg, var(--cor-ouro), var(--cor-ouro-escuro));
+  color: #160e1f;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+  max-width: 260px;
+}
+
+.botao-principal:hover {
+  filter: brightness(1.08);
+}
+
+/* Respeito à preferência por menos animação */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .botao-pista:active,
+  .botao-pista.pressionado {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecalho {
+    padding: 10px 30px;
+  }
+  .area-jogo {
+    padding: 0 28px;
+  }
+  .titulo-jogo {
+    font-size: 1.35rem;
   }
 }
